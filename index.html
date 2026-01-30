@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Web Layout </title>
+
+<style>
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* ARTICLE */
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: #11162a; /* neon dark */
+    min-height: 300px;
+    color: #e0e0e0;
+    box-shadow: inset 0 0 20px #7a00ff;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 30%;
+    background-color: #0f1324;
+    padding: 20px;
+    box-shadow: inset 0 0 20px #00ffe1;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #00ffe1;
+    transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background: #00ffe1;
+    color: #0b0f1a;
+    box-shadow: 0 0 10px #00ffe1;
+}
+
+/* TOP NAV */
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #11162a;
+    box-shadow: 0 0 15px #7a00ff;
+}
+
+ul.nav li a {
+    display: block;
+    color: #7a00ff;
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+ul.nav li a:hover {
+    background-color: #7a00ff;
+    color: #ffffff;
+    box-shadow: 0 0 10px #7a00ff;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #00ffe1, #7a00ff);
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: #0b0f1a;
+    text-shadow: 0 0 10px #00ffe1;
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(90deg, #7a00ff, #00ffe1);
+    padding: 5px;
+    text-align: center;
+    color: #0b0f1a;
+}
+
+/* CLEAR FIX */
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* BODY BACKGROUND */
+body {
+    margin: 0;
+    background-color: #0b0f1a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+    <li><a href="HOME.html">Home</a></li>
+    <li><a href="E-page3.html">First Quarter</a></li>
+    <li><a href="E-page3.html">Second Quarter</a></li>
+    <li><a href="https://www.facebook.com/eduardoamatajr">About</a></li>
+</ul>
+
+<section>
+<div class="container">
+
+<nav class="sidebar">
+    <ul>
+        <li><a href="#" onclick="loadContent('home')"> School Profile</a></li>
+        <li><a href="#" onclick="loadContent('shs')">SHS</a></li>
+        <li><a href="#" onclick="loadContent('jhs')">JHS</a></li>
+    </ul>
+</nav>
+
+<article id="content">
+    <h1> School Profile </h1>
+    <p>
+        Santo Domingo Integrated High School was founded in 1971.<br>
+        It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.
+    </p>
+</article>
+
+</div>
+</section>
+
+<footer>
+    <p>Fourth Year Student Batch 2025-2026.</p>
+</footer>
+
+<script>
+function loadContent(section) {
+    const content = document.getElementById('content');
+
+    if (section === 'home') {
+        content.innerHTML = `
+        <h2>School Profile</h2>
+        <h3>Mission</h3>
+        <p>
+        To protect and promote the right of every Filipino to quality, equitable,
+        culture-based, and complete basic education.
+        </p>
+        <h4>Vision</h4>
+        <p>
+        We dream of Filipinos who passionately love their country and whose
+        values and competencies enable them to realize their full potential.
+        </p>
+        <h5>Core-Values</h5>
+        <p>
+        -Maka-Diyos<br>
+        -Maka-Tao<br>
+        -Maka-kalikasan<br>
+        -Maka-bansa
+        </p>
+        `;
+    } 
+    else if (section === 'shs') {
+        content.innerHTML = `
+        <h2>SHS</h2>
+        <p>...contents for senior high school students...</p>
+        `;
+    } 
+    else if (section === 'jhs') {
+        content.innerHTML = `
+        <h2>JHS</h2>
+        <p></p>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
